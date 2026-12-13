@@ -1,0 +1,13 @@
+uvicorn[standard]
+python-multipart
+python-dotenv
+cryptography
+pyinstaller
+playwright
+websockets
+pywebview
+pydantic
+requests
+PySocks
+fastapi
+PyJWT

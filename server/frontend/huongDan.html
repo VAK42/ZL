@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Hướng Dẫn Sử Dụng — ADA Zalo Automator</title>
+  <meta name="description" content="Hướng Dẫn Sử Dụng Phần Mềm ADA Zalo Automator: Cài Đặt, Kích Hoạt Bản Quyền, Thêm Nick, Chạy Chiến Dịch, Quét Nhóm, Nuôi Nick &amp; Xử Lý Sự Cố.">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/adaLogo192.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/adaFavicon.png">
+  <link rel="apple-touch-icon" href="/static/adaAppleTouchIcon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --ZPBg: #ffffff;
+      --ZPBgAlt: #f7f9fc;
+      --ZPBgSunken: #eef2f7;
+      --ZPSurface: #ffffff;
+      --ZPText: #0f172a;
+      --ZPText2: #52607a;
+      --ZPText3: #8793a8;
+      --ZPBorder: #e4e9f0;
+      --ZPBorderStrong: #d2dae5;
+      --ZPBorderSubtle: #eef2f7;
+      --ZPAccent: #2563eb;
+      --ZPAccentHover: #1d4ed8;
+      --ZPAccentSoft: #eff6ff;
+      --ZPAccentSofter: #f4f8ff;
+      --ZPAccentBorder: #bfdbfe;
+      --ZPSuccess: #0f9d6b;
+      --ZPSuccessSoft: #e6f8f1;
+      --ZPWarn: #b4790b;
+      --ZPWarnSoft: #fdf5e4;
+      --ZPDanger: #c7303f;
+      --ZPDangerSoft: #fdeef0;
+      --ZPFsH1: clamp(2rem, 1.4rem + 2.4vw, 2.9rem);
+      --ZPFsH2: clamp(1.4rem, 1.15rem + 1.1vw, 1.85rem);
+      --ZPFsH3: 1.1875rem;
+      --ZPFsBody: 1rem;
+      --ZPFsSm: 0.9375rem;
+      --ZPFsXs: 0.8125rem;
+      --ZPFs2xs: 0.6875rem;
+      --ZPS1: 0.25rem; --ZPS2: 0.5rem;  --ZPS3: 0.75rem;
+      --ZPS4: 1rem;    --ZPS5: 1.25rem; --ZPS6: 1.5rem;
+      --ZPS8: 2rem;    --ZPS10: 2.5rem; --ZPS12: 3rem;
+      --ZPRXs: 6px; --ZPRSm: 10px; --ZPRMd: 14px;
+      --ZPRLg: 20px; --ZPRXl: 28px; --ZPRPill: 999px;
+      --ZPShXs: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --ZPShSm: 0 2px 6px rgba(16, 24, 40, 0.05), 0 1px 2px rgba(16, 24, 40, 0.04);
+      --ZPShMd: 0 10px 24px -8px rgba(16, 24, 40, 0.1), 0 2px 6px -2px rgba(16, 24, 40, 0.05);
+      --ZPShAccent: 0 10px 28px -10px rgba(37, 99, 235, 0.5);
+      --ZPEOut: cubic-bezier(0.22, 0.68, 0.24, 1);
+      --ZPTFast: 140ms;
+      --ZPTBase: 240ms;
+      --ZPGutter: clamp(1.125rem, 0.5rem + 2.4vw, 2.5rem);
+      --ZPContainer: 1240px;
+      --ZPHeaderH: 64px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    h1, h2, h3, h4, h5, h6, b, strong { font-weight: 600; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--ZPHeaderH) + 1.25rem); }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: var(--ZPFsBody);
+      line-height: 1.62;
+      color: var(--ZPText);
+      background: var(--ZPBg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--ZPAccent); }
+    img { max-width: 100%; }
+    ::selection { background: var(--ZPAccent); color: #fff; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--ZPBgAlt); }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .ZPContainer { width: 100%; max-width: var(--ZPContainer); margin-inline: auto; padding-inline: var(--ZPGutter); }
+    .ZPBtn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--ZPS2);
+      padding: 0.625rem 1.125rem;
+      border-radius: var(--ZPRPill);
+      font-size: var(--ZPFsXs); font-weight: 600;
+      border: 1px solid transparent;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: transform var(--ZPTFast) var(--ZPEOut), background-color var(--ZPTBase) var(--ZPEOut),
+        box-shadow var(--ZPTBase) var(--ZPEOut), border-color var(--ZPTBase) var(--ZPEOut);
+    }
+    .ZPBtn [data-lucide] { width: 15px; height: 15px; }
+    .ZPBtnPrimary { background: var(--ZPAccent); color: #fff; box-shadow: var(--ZPShAccent); }
+    .ZPBtnPrimary:hover { background: var(--ZPAccentHover); transform: translateY(-1px); }
+    .ZPBtnSecondary { background: #fff; color: var(--ZPText); border-color: var(--ZPBorderStrong); box-shadow: var(--ZPShXs); }
+    .ZPBtnSecondary:hover { border-color: var(--ZPText3); transform: translateY(-1px); }
+    .docsHeader {
+      position: sticky; top: 0; z-index: 40;
+      height: var(--ZPHeaderH);
+      display: flex; align-items: center;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ZPBorder);
+    }
+    .docsHeaderInner { display: flex; align-items: center; justify-content: space-between; gap: var(--ZPS4); width: 100%; }
+    .docsBrand { display: flex; align-items: center; gap: var(--ZPS3); text-decoration: none; min-width: 0; }
+    .docsBrandMark { width: 36px; height: 36px; flex: none; object-fit: contain; }
+    .docsBrandName { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ZPText); }
+    .docsBrandName span { color: var(--ZPAccent); }
+    .docsTag {
+      font-size: var(--ZPFs2xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--ZPAccent); background: var(--ZPAccentSoft);
+      border: 1px solid var(--ZPAccentBorder); border-radius: var(--ZPRPill);
+      padding: 0.1875rem 0.625rem; white-space: nowrap;
+    }
+    .docsHeaderActions { display: flex; align-items: center; gap: var(--ZPS2); }
+    @media (max-width: 600px) {
+      .docsHeaderActions .ZPBtnSecondary { display: none; }
+      .docsBrandName { font-size: 1rem; }
+      .docsHeaderActions .ZPBtn { padding: 0.5rem 0.875rem; }
+    }
+    @media (max-width: 359px) {
+      .docsBrandName { display: none; }
+    }
+    .docs { padding-block: var(--ZPS8) var(--ZPS12); }
+    .docsGrid { display: grid; gap: var(--ZPS8); }
+    @media (min-width: 1024px) { .docsGrid { grid-template-columns: 260px minmax(0, 1fr); gap: var(--ZPS12); } }
+    .docsTOC { display: none; }
+    @media (min-width: 1024px) {
+      .docsTOC {
+        display: block;
+        position: sticky;
+        top: calc(var(--ZPHeaderH) + var(--ZPS6));
+        align-self: start;
+        max-height: calc(100vh - var(--ZPHeaderH) - var(--ZPS10));
+        overflow-y: auto;
+        padding-right: var(--ZPS2);
+      }
+    }
+    .docsBack {
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      font-size: var(--ZPFsXs); font-weight: 600; color: var(--ZPText2);
+      text-decoration: none; margin-bottom: var(--ZPS5);
+      transition: color var(--ZPTBase) var(--ZPEOut);
+    }
+    .docsBack:hover { color: var(--ZPAccent); }
+    .docsBack [data-lucide] { width: 14px; height: 14px; }
+    .docsTOCTitle {
+      margin: 0 0 var(--ZPS3);
+      font-size: var(--ZPFs2xs); font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ZPText3);
+    }
+    .docsTOCList { list-style: none; margin: 0; padding: 0; counter-reset: toc; border-left: 1px solid var(--ZPBorder); }
+    .docsTOCList a {
+      counter-increment: toc;
+      display: block;
+      padding: 0.4375rem var(--ZPS3);
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+      font-size: var(--ZPFsXs);
+      color: var(--ZPText2);
+      text-decoration: none;
+      transition: color var(--ZPTBase) var(--ZPEOut), border-color var(--ZPTBase) var(--ZPEOut),
+        background-color var(--ZPTBase) var(--ZPEOut);
+    }
+    .docsTOCList a::before { content: counter(toc) ". "; color: var(--ZPText3); font-variant-numeric: tabular-nums; }
+    .docsTOCList a:hover { color: var(--ZPText); background: var(--ZPBgAlt); }
+    .docsTOCList a.isActive {
+      color: var(--ZPAccent); font-weight: 600;
+      border-left-color: var(--ZPAccent);
+      background: var(--ZPAccentSofter);
+    }
+    .docsTOCList a.isActive::before { color: var(--ZPAccent); }
+    .docsBody { min-width: 0; max-width: 54rem; }
+    .docsHead { padding-bottom: var(--ZPS6); margin-bottom: var(--ZPS8); border-bottom: 1px solid var(--ZPBorder); }
+    .docsTitle { margin: 0; font-size: var(--ZPFsH1); line-height: 1.1; letter-spacing: -0.035em; font-weight: 600; }
+    .docsIntro { margin: var(--ZPS4) 0 0; font-size: 1.0625rem; color: var(--ZPText2); line-height: 1.7; }
+    .docsMeta { margin: var(--ZPS5) 0 0; display: flex; flex-wrap: wrap; gap: var(--ZPS2) var(--ZPS5); font-size: var(--ZPFsXs); color: var(--ZPText3); }
+    .docsMeta span { display: inline-flex; align-items: center; gap: 0.375rem; }
+    .docsMeta [data-lucide] { width: 14px; height: 14px; }
+    .prose section { padding-top: var(--ZPS8); }
+    .prose section + section { border-top: 1px solid var(--ZPBorderSubtle); margin-top: var(--ZPS8); }
+    .prose h2 {
+      margin: 0 0 var(--ZPS4);
+      font-size: var(--ZPFsH2); line-height: 1.2; letter-spacing: -0.025em; font-weight: 600;
+      scroll-margin-top: calc(var(--ZPHeaderH) + 1.5rem);
+    }
+    .prose h3 { margin: var(--ZPS8) 0 var(--ZPS3); font-size: var(--ZPFsH3); letter-spacing: -0.015em; font-weight: 600; }
+    .prose p { margin: 0 0 var(--ZPS4); color: var(--ZPText2); }
+    .prose strong { color: var(--ZPText); font-weight: 600; }
+    .prose ul, .prose ol { margin: 0 0 var(--ZPS4); padding-left: 1.25rem; color: var(--ZPText2); }
+    .prose li { margin-bottom: 0.4375rem; }
+    .prose li::marker { color: var(--ZPAccent); }
+    .prose code {
+      font-family: "JetBrains Mono", monospace; font-size: 0.85em;
+      color: var(--ZPAccent); background: var(--ZPAccentSoft);
+      border: 1px solid var(--ZPAccentBorder);
+      padding: 0.1em 0.4em; border-radius: var(--ZPRXs);
+    }
+    .prose kbd {
+      font-family: "JetBrains Mono", monospace; font-size: 0.8em;
+      background: var(--ZPBgSunken); border: 1px solid var(--ZPBorderStrong);
+      border-bottom-width: 2px; border-radius: var(--ZPRXs);
+      padding: 0.1em 0.4em; color: var(--ZPText);
+    }
+    .steps { list-style: none; margin: 0 0 var(--ZPS5); padding: 0; counter-reset: step; display: grid; gap: var(--ZPS3); }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: var(--ZPS4) var(--ZPS5) var(--ZPS4) 3.25rem;
+      border: 1px solid var(--ZPBorder);
+      border-radius: var(--ZPRMd);
+      background: var(--ZPSurface);
+      box-shadow: var(--ZPShXs);
+      color: var(--ZPText2);
+      margin: 0;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute; left: var(--ZPS4); top: var(--ZPS4);
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--ZPAccent); color: #fff;
+      display: grid; place-items: center;
+      font-size: var(--ZPFs2xs); font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps li strong { display: block; color: var(--ZPText); margin-bottom: 0.125rem; }
+    .note {
+      display: flex; gap: var(--ZPS3);
+      padding: var(--ZPS4) var(--ZPS5);
+      border-radius: var(--ZPRMd);
+      border: 1px solid var(--ZPAccentBorder);
+      background: var(--ZPAccentSofter);
+      margin: 0 0 var(--ZPS5);
+      font-size: var(--ZPFsSm);
+      color: var(--ZPText2);
+    }
+    .note [data-lucide] { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--ZPAccent); }
+    .note p { margin: 0; }
+    .note strong { color: var(--ZPText); }
+    .noteWarn { border-color: #f1dcae; background: var(--ZPWarnSoft); }
+    .noteWarn [data-lucide] { color: var(--ZPWarn); }
+    .noteDanger { border-color: #f6cdd3; background: var(--ZPDangerSoft); }
+    .noteDanger [data-lucide] { color: var(--ZPDanger); }
+    .noteOK { border-color: #bfe8d6; background: var(--ZPSuccessSoft); }
+    .noteOK [data-lucide] { color: var(--ZPSuccess); }
+    .tblWrap { overflow-x: auto; margin: 0 0 var(--ZPS5); border: 1px solid var(--ZPBorder); border-radius: var(--ZPRMd); }
+    table { width: 100%; border-collapse: collapse; font-size: var(--ZPFsSm); }
+    thead th {
+      text-align: left; padding: 0.75rem var(--ZPS4);
+      background: var(--ZPBgAlt); color: var(--ZPText);
+      font-size: var(--ZPFsXs); font-weight: 600;
+      border-bottom: 1px solid var(--ZPBorder);
+      white-space: nowrap;
+    }
+    tbody td { padding: 0.75rem var(--ZPS4); border-bottom: 1px solid var(--ZPBorderSubtle); color: var(--ZPText2); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody td:first-child { color: var(--ZPText); font-weight: 600; white-space: nowrap; }
+    .docsContact { display: grid; gap: var(--ZPS3); }
+    @media (min-width: 640px) { .docsContact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .docsContactCard {
+      display: flex; gap: var(--ZPS4); align-items: flex-start;
+      padding: var(--ZPS5);
+      border-radius: var(--ZPRLg);
+      border: 1px solid var(--ZPBorder);
+      background: var(--ZPSurface);
+      text-decoration: none;
+      transition: border-color var(--ZPTBase) var(--ZPEOut), box-shadow var(--ZPTBase) var(--ZPEOut), transform var(--ZPTBase) var(--ZPEOut);
+    }
+    .docsContactCard:hover { border-color: var(--ZPAccentBorder); box-shadow: var(--ZPShSm); transform: translateY(-2px); }
+    .docsContactIco { flex: none; width: 38px; height: 38px; border-radius: var(--ZPRSm); display: grid; place-items: center; background: var(--ZPAccent); color: #fff; }
+    .docsContactIco [data-lucide] { width: 18px; height: 18px; }
+    .docsContactBody { display: grid; gap: 1px; min-width: 0; }
+    .docsContactLabel { font-size: var(--ZPFs2xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ZPText3); }
+    .docsContactValue { font-size: 1rem; font-weight: 600; color: var(--ZPText); word-break: break-word; }
+    .docsContactNote { font-size: var(--ZPFsXs); color: var(--ZPText2); }
+    .ZPFoot { border-top: 1px solid var(--ZPBorderSubtle); background: var(--ZPBgAlt); padding-block: var(--ZPS12); }
+    .ZPFootGrid { display: grid; gap: var(--ZPS8); }
+    .ZPFootBrand { max-width: 24rem; }
+    .ZPFootLogo { display: inline-flex; align-items: center; gap: 0.625rem; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ZPText); text-decoration: none; }
+    .ZPFootLogo img { width: 32px; height: 32px; object-fit: contain; flex: none; }
+    .ZPFootAccent { background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #1d4ed8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ZPFootTagline { margin: var(--ZPS4) 0 0; font-size: var(--ZPFsSm); line-height: 1.6; color: var(--ZPText2); }
+    .ZPFootCompany { margin-top: var(--ZPS5); font-style: normal; font-size: var(--ZPFsXs); line-height: 1.6; color: var(--ZPText2); }
+    .ZPFootCompanyName { display: block; margin-bottom: 0.375rem; font-size: var(--ZPFsSm); font-weight: 600; color: var(--ZPText); }
+    .ZPFootCompanyList { display: grid; gap: 0.25rem; margin: 0; }
+    .ZPFootCompanyList dt { display: inline; color: var(--ZPText3); }
+    .ZPFootCompanyList dd { display: inline; margin: 0; }
+    .ZPFootCols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ZPS8) var(--ZPS4); }
+    .ZPFootTitle { margin: 0 0 var(--ZPS4); font-size: var(--ZPFsXs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ZPText3); }
+    .ZPFootLinks, .ZPFootContact { list-style: none; margin: 0; padding: 0; display: grid; }
+    .ZPFootLinks { gap: 0.625rem; }
+    .ZPFootLinks a { font-size: var(--ZPFsSm); color: var(--ZPText2); text-decoration: none; transition: color var(--ZPTFast) var(--ZPEOut); }
+    .ZPFootLinks a:hover { color: var(--ZPText); }
+    .ZPFootContact { gap: 0.5rem; }
+    .ZPFootContact li { display: flex; align-items: center; gap: 0.5rem; font-size: var(--ZPFsSm); color: var(--ZPText2); }
+    .ZPFootContact svg, .ZPFootContact [data-lucide] { width: 15px; height: 15px; flex: none; color: var(--ZPText3); }
+    .ZPFootContact a { color: inherit; text-decoration: none; }
+    .ZPFootContact a:hover { color: var(--ZPAccent); }
+    .ZPFootContact a.ZPFootHotline { font-size: var(--ZPFsBody); font-weight: 600; letter-spacing: -0.01em; color: var(--ZPText); }
+    .ZPFootContact a.ZPFootHotline:hover { color: var(--ZPAccent); }
+    .ZPFootBottom { margin-top: var(--ZPS8); padding-top: var(--ZPS5); border-top: 1px solid var(--ZPBorder); font-size: var(--ZPFsXs); color: var(--ZPText3); }
+    @media (min-width: 60rem) {
+      .ZPFootGrid { grid-template-columns: 0.9fr 1.6fr; gap: var(--ZPS10); }
+      .ZPFootCols { grid-template-columns: 1.35fr 1fr 1fr; }
+    }
+    @media (max-width: 1023px) {
+      .docsTag { display: none; }
+      .docsTOCMobile {
+        margin-bottom: var(--ZPS6);
+        border: 1px solid var(--ZPBorder);
+        border-radius: var(--ZPRMd);
+        background: var(--ZPSurface);
+      }
+      .docsTOCMobile summary {
+        cursor: pointer; list-style: none;
+        padding: 0.875rem var(--ZPS5);
+        font-size: var(--ZPFsSm); font-weight: 600;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .docsTOCMobile summary::-webkit-details-marker { display: none; }
+      .docsTOCMobile[open] summary { border-bottom: 1px solid var(--ZPBorderSubtle); }
+      .docsTOCMobile .docsTOCList { border-left: 0; padding: var(--ZPS2) var(--ZPS3) var(--ZPS3); }
+    }
+    @media (min-width: 1024px) { .docsTOCMobile { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ZPBtn:hover, .docsContactCard:hover { transform: none; }
+    }
+</style>
+</head>
+<body>
+  <header class="docsHeader">
+    <div class="ZPContainer docsHeaderInner">
+      <a class="docsBrand" href="/">
+        <img class="docsBrandMark" src="/static/adaLogo96.png" alt="ADA Zalo Automator" width="36" height="36" />
+        <span class="docsBrandName">ADA Zalo <span>Automator</span></span>
+        <span class="docsTag">Hướng Dẫn Sử Dụng</span>
+      </a>
+      <div class="docsHeaderActions">
+        <a class="ZPBtn ZPBtnSecondary" href="/#contact">
+          <i data-lucide="headset" aria-hidden="true"></i>
+          Hỗ Trợ
+        </a>
+        <a class="ZPBtn ZPBtnPrimary" href="/#download">
+          <i data-lucide="download" aria-hidden="true"></i>
+          Tải Ứng Dụng
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="docs" id="noiDung">
+    <div class="ZPContainer docsGrid">
+      <nav class="docsTOC" id="docsTOC" aria-label="Mục Lục">
+        <a class="docsBack" href="/">
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+          Về Trang Chủ
+        </a>
+        <p class="docsTOCTitle">Nội Dung</p>
+        <ol class="docsTOCList">
+          <li><a href="#gioiThieu">Giới Thiệu</a></li>
+          <li><a href="#caiDat">Cài Đặt Phần Mềm</a></li>
+          <li><a href="#kichHoat">Kích Hoạt Bản Quyền</a></li>
+          <li><a href="#giaoDien">Làm Quen Giao Diện</a></li>
+          <li><a href="#themNick">Thêm Nick Zalo</a></li>
+          <li><a href="#proxy">Gán Proxy Cho Nick</a></li>
+          <li><a href="#spintax">Viết Nội Dung Spintax</a></li>
+          <li><a href="#chienDich">Chạy Chiến Dịch Gửi Tin</a></li>
+          <li><a href="#nhom">Quản Trị Nhóm</a></li>
+          <li><a href="#ketBan">Kết Bạn &amp; Chăm Sóc</a></li>
+          <li><a href="#nuoiNick">Nuôi Nick &amp; Tương Tác Chéo</a></li>
+          <li><a href="#chatbot">Chatbot Trả Lời Tự Động</a></li>
+          <li><a href="#hopThu">Hộp Thư Đa Nick</a></li>
+          <li><a href="#capNhat">Cập Nhật Phiên Bản</a></li>
+          <li><a href="#suCo">Xử Lý Sự Cố</a></li>
+          <li><a href="#lienHe">Liên Hệ Hỗ Trợ</a></li>
+        </ol>
+      </nav>
+      <article class="docsBody prose">
+        <header class="docsHead">
+          <h1 class="docsTitle">Hướng Dẫn Sử Dụng ADA Zalo Automator</h1>
+          <p class="docsIntro">
+            Tài Liệu Đi Từ Lúc Tải Bộ Cài Đến Khi Chiến Dịch Đầu Tiên Chạy Xong
+            Bạn Ko Cần Biết Kỹ Thuật — Mỗi Phần Đều Là Các Bước Bấm Theo Thứ Tự
+          </p>
+          <p class="docsMeta">
+            <span><i data-lucide="monitor" aria-hidden="true"></i> Windows 10 / 11 (64-Bit)</span>
+            <span><i data-lucide="clock" aria-hidden="true"></i> Đọc Hết Khoảng 15 Phút</span>
+            <span><i data-lucide="layers" aria-hidden="true"></i> 16 Phần</span>
+          </p>
+        </header>
+        <details class="docsTOCMobile">
+          <summary>
+            <span>Mục Lục</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </summary>
+          <ol class="docsTOCList">
+            <li><a href="#gioiThieu">Giới Thiệu</a></li>
+            <li><a href="#caiDat">Cài Đặt Phần Mềm</a></li>
+            <li><a href="#kichHoat">Kích Hoạt Bản Quyền</a></li>
+            <li><a href="#giaoDien">Làm Quen Giao Diện</a></li>
+            <li><a href="#themNick">Thêm Nick Zalo</a></li>
+            <li><a href="#proxy">Gán Proxy Cho Nick</a></li>
+            <li><a href="#spintax">Viết Nội Dung Spintax</a></li>
+            <li><a href="#chienDich">Chạy Chiến Dịch Gửi Tin</a></li>
+            <li><a href="#nhom">Quản Trị Nhóm</a></li>
+            <li><a href="#ketBan">Kết Bạn &amp; Chăm Sóc</a></li>
+            <li><a href="#nuoiNick">Nuôi Nick &amp; Tương Tác Chéo</a></li>
+            <li><a href="#chatbot">Chatbot Trả Lời Tự Động</a></li>
+            <li><a href="#hopThu">Hộp Thư Đa Nick</a></li>
+            <li><a href="#capNhat">Cập Nhật Phiên Bản</a></li>
+            <li><a href="#suCo">Xử Lý Sự Cố</a></li>
+            <li><a href="#lienHe">Liên Hệ Hỗ Trợ</a></li>
+          </ol>
+        </details>
+        <section id="gioiThieu">
+          <h2>1. Giới Thiệu</h2>
+          <p>
+            ADA Zalo Automator Là Phần Mềm Cài Trên Máy Tính Windows, Giúp Bạn Vận Hành
+            Nhiều Tài Khoản Zalo Cùng Lúc: Gửi Tin Nhắn Hàng Loạt, Kết Bạn Theo Số Điện Thoại,
+            Quét Thành Viên Nhóm, Trả Lời Khách Tự Động &amp; Nuôi Nick Cho Cứng Cáp
+          </p>
+          <p>
+            Phần Mềm Điều Khiển <strong>Zalo Web</strong> Bằng Trình Duyệt Chromium Chạy Ngay Trên Máy Bạn
+            Mỗi Nick Có 1 Profile Trình Duyệt Riêng Nên Phiên Đăng Nhập Được Giữ Lâu Dài &amp;
+            Các Nick Ko Ảnh Hưởng Lẫn Nhau
+          </p>
+          <div class="note">
+            <i data-lucide="info" aria-hidden="true"></i>
+            <p>
+              <strong>Dữ Liệu Nằm Trên Máy Bạn</strong> Danh Bạ, Hội Thoại &amp; Lịch Sử Chiến Dịch Lưu Trong
+              Cơ Sở Dữ Liệu Cục Bộ. Máy Chủ Chỉ Giữ Thông Tin Tài Khoản Bản Quyền, Gói Cước &amp; Mã Máy
+            </p>
+          </div>
+        </section>
+        <section id="caiDat">
+          <h2>2. Cài Đặt Phần Mềm</h2>
+          <ol class="steps">
+            <li><strong>Tải Bộ Cài</strong> Vào Mục Trung Tâm Tải Về Trên Trang Chủ, Bấm <em>Tải Bộ Cài</em> Để Lấy Phiên Bản Mới Nhất</li>
+            <li><strong>Chạy File Cài Đặt</strong> Mở File <code>ZaloProSetup.exe</code> Vừa Tải. Nếu Windows SmartScreen Cảnh Báo, Bấm <em>More Info</em> Rồi <em>Run Anyway</em>.</li>
+            <li><strong>Chọn Thư Mục Cài</strong> Để Mặc Định Là Được. Bấm Next Cho Tới Khi Hoàn Tất</li>
+            <li><strong>Mở Ứng Dụng</strong> Bấm Biểu Tượng ZaloPro Trên Màn Hình. Lần Đầu Chạy, Phần Mềm Tự Tải Trình Duyệt Chromium Nên Có Thể Mất Vài Phút — Đừng Tắt Giữa Chừng</li>
+          </ol>
+          <div class="note noteWarn">
+            <i data-lucide="alert-triangle" aria-hidden="true"></i>
+            <p>
+              Nếu Phần Mềm Ko Mở Được Cửa Sổ, Hãy Tắt Tạm Phần Mềm Diệt Virus Rồi Mở Lại
+              1 Số Chương Trình Chặn Chromium Khởi Động Vì Cho Rằng Đây Là Trình Duyệt Lạ
+            </p>
+          </div>
+        </section>
+        <section id="kichHoat">
+          <h2>3. Kích Hoạt Bản Quyền</h2>
+          <p>Phải Kích Hoạt Xong Mới Dùng Được Các Tính Năng Tự Động</p>
+          <ol class="steps">
+            <li><strong>Đăng Ký Tài Khoản</strong> Vào Trang Chủ, Bấm <em>Đăng Ký Trải Nghiệm Ngay</em> &amp; Điền Thông Tin. Tài Khoản Mới Ở Trạng Thái <em>Chờ Duyệt</em>.</li>
+            <li><strong>Liên Hệ Kích Hoạt</strong> Nhắn Zalo Hoặc Gọi Hotline Để Quản Trị Viên Duyệt Tài Khoản &amp; Gán Gói Cước Cho Bạn</li>
+            <li><strong>Đăng Nhập Trên Phần Mềm</strong> Mở Ứng Dụng, Nhập Email &amp; Mật Khẩu Vừa Đăng Ký Rồi Bấm Đăng Nhập</li>
+            <li><strong>Xác Thực Máy</strong> Phần Mềm Tự Lấy Mã Phần Cứng (HWID) Của Máy &amp; Gửi Lên Máy Chủ. Nếu Còn Suất Thiết Bị Trong Gói, Bản Quyền Kích Hoạt Ngay</li>
+          </ol>
+          <div class="note">
+            <i data-lucide="key-round" aria-hidden="true"></i>
+            <p>
+              <strong>Đổi Máy?</strong> Vào Cổng Khách Hàng Trên Web, Bấm <em>Đặt Lại Thiết Bị</em> Để Xóa Mã Máy Cũ,
+              Hoặc Nhắn Quản Trị Viên Gỡ Giúp. Mỗi Gói Giới Hạn Số Máy Khác Nhau
+            </p>
+          </div>
+          <h3>Vì Sao Bản Quyền Bị Tạm Dừng Giữa Chừng?</h3>
+          <p>
+            Phần Mềm Gửi Tín Hiệu Kiểm Tra Lên Máy Chủ Mỗi 5 Phút &amp; Giữ 1 Kênh Realtime
+            Bản Quyền Sẽ Dừng Ngay Nếu Gói Hết Hạn, Tài Khoản Bị Khóa Hoặc Quản Trị Viên
+            Thu Hồi Quyền. Khi Đó Mọi Tác Vụ Đang Chạy Đều Dừng Lại
+          </p>
+        </section>
+        <section id="giaoDien">
+          <h2>4. Làm Quen Giao Diện</h2>
+          <p>Cột Bên Trái Là Các Khu Vực Chính Của Phần Mềm:</p>
+          <div class="tblWrap">
+            <table>
+              <thead>
+                <tr><th>Khu Vực</th><th>Dùng Để Làm Gì</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tổng Quan</td><td>Số Nick Đang Hoạt Động, Chiến Dịch Đang Chạy, Thống Kê Nhanh Trong Ngày</td></tr>
+                <tr><td>Tài Khoản</td><td>Thêm, Mở, Kiểm Tra Trạng Thái &amp; Xóa Nick Zalo. Đồng Bộ Danh Bạ</td></tr>
+                <tr><td>Hộp Thư</td><td>Xem &amp; Trả Lời Tin Nhắn Của Tất Cả Các Nick Trong 1 Màn Hình</td></tr>
+                <tr><td>Proxy</td><td>Khai Báo Proxy, Kiểm Tra Sống Chết &amp; Gán Cho Từng Nick</td></tr>
+                <tr><td>Chiến Dịch</td><td>Tạo &amp; Chạy Các Đợt Gửi Tin Nhắn Hàng Loạt Theo Danh Sách Số Điện Thoại</td></tr>
+                <tr><td>Nhóm</td><td>Quét Thành Viên, Tham Gia Nhóm Qua Link, Gửi Tin &amp; Mời Bạn Vào Nhóm</td></tr>
+                <tr><td>Bạn Bè</td><td>Kết Bạn Theo Số, Duyệt Lời Mời, Thu Hồi Lời Mời Treo, Chăm Sóc Bạn Bè, Chúc Sinh Nhật</td></tr>
+                <tr><td>Nuôi Nick &amp; Chatbot</td><td>Tương Tác Chéo Giữa Các Nick &amp; Cấu Hình Bot Trả Lời Theo Từ Khóa</td></tr>
+                <tr><td>Nhật Ký</td><td>Toàn Bộ Log Chạy Theo Thời Gian Thực. Xem Ở Đây Khi Muốn Biết Phần Mềm Đang Làm Gì</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section id="themNick">
+          <h2>5. Thêm Nick Zalo</h2>
+          <ol class="steps">
+            <li><strong>Mở Mục Tài Khoản</strong> Bấm <em>Thêm Tài Khoản</em>, Đặt Tên Gợi Nhớ Cho Nick (Ví Dụ: <em>Sale 01 — Hà Nội</em>).</li>
+            <li><strong>Chọn Proxy</strong> Nếu Đã Khai Báo Proxy Thì Chọn Ngay Lúc Này. Chưa Có Cũng Ko Sao, Gán Sau Được</li>
+            <li><strong>Quét Mã QR</strong> Phần Mềm Mở Cửa Sổ Zalo Web Kèm Mã QR. Dùng Điện Thoại Mở Zalo, Vào <em>Thêm</em> → Biểu Tượng Quét QR Để Đăng Nhập</li>
+            <li><strong>Đồng Bộ Danh Bạ</strong> Sau Khi Vào Được, Bấm <em>Đồng Bộ Danh Bạ</em> Để Phần Mềm Kéo Danh Sách Bạn Bè &amp; Nhóm Về Máy</li>
+          </ol>
+          <div class="note noteOK">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <p>
+              Quét QR 1 Lần Là Xong. Phiên Đăng Nhập Lưu Lại Vĩnh Viễn, Đóng App Hay Khởi Động Lại Máy
+              Vẫn Ko Bị Đăng Xuất
+            </p>
+          </div>
+          <div class="note noteWarn">
+            <i data-lucide="alert-triangle" aria-hidden="true"></i>
+            <p>
+              <strong>Đừng Xóa Thư Mục Profile</strong> Mỗi Nick Có 1 Thư Mục Riêng Chứa Phiên Đăng Nhập
+              Xóa Đi Là Phải Quét QR Lại Từ Đầu
+            </p>
+          </div>
+        </section>
+        <section id="proxy">
+          <h2>6. Gán Proxy Cho Nick</h2>
+          <p>
+            Proxy Giúp Mỗi Nick Đi Ra Internet Bằng 1 Địa Chỉ IP Khác Nhau. Khi Chạy Nhiều Nick
+            Trên Cùng 1 Máy, Đây Là Thứ Quan Trọng Nhất Để Ko Bị Khóa Chùm Theo IP
+          </p>
+          <h3>Khai Báo Proxy</h3>
+          <p>Vào Mục Proxy, Dán Theo 1 Trong Các Định Dạng Sau, Mỗi Dòng 1 Proxy:</p>
+          <ul>
+            <li><code>ip:port</code></li>
+            <li><code>ip:port:user:pass</code></li>
+            <li><code>user:pass@ip:port</code></li>
+          </ul>
+          <p>
+            Chọn Đúng Loại Proxy (HTTP Hoặc SOCKS5) Rồi Bấm <em>Kiểm Tra</em>. Phần Mềm Sẽ Thử Kết Nối
+            &amp; Báo IP Thật Cùng Tốc Độ Phản Hồi. Proxy Chết Sẽ Bị Đánh Dấu Đỏ.
+          </p>
+          <div class="note">
+            <i data-lucide="network" aria-hidden="true"></i>
+            <p>
+              Nên Dùng <strong>1 Proxy Riêng Cho Mỗi Nick</strong>, Ưu Tiên Proxy Dân Cư Việt Nam
+              Dùng Chung 1 Proxy Cho Hàng Chục Nick Thì Tác Dụng Gần Như Bằng Ko
+            </p>
+          </div>
+        </section>
+        <section id="spintax">
+          <h2>7. Viết Nội Dung Spintax</h2>
+          <p>
+            Gửi Cùng 1 Câu Cho Hàng Trăm Người Là Cách Nhanh Nhất Để Bị Đánh Dấu Spam
+            Spintax Giải Quyết Việc Đó: Bạn Viết 1 Mẫu, Phần Mềm Sinh Ra Hàng Nghìn Biến Thể
+          </p>
+          <h3>Cú Pháp</h3>
+          <p>Đặt Các Phương Án Trong Ngoặc Nhọn, Ngăn Cách Bằng Dấu Gạch Đứng:</p>
+          <p><code>{Chào bạn|Xin chào|Alo} {name}, bên mình đang có {ưu đãi|khuyến mãi} tháng này.</code></p>
+          <p>Mỗi Lần Gửi, Phần Mềm Chọn Ngẫu Nhiên 1 Phương Án Trong Từng Cặp Ngoặc</p>
+          <h3>Biến Cá Nhân Hóa</h3>
+          <div class="tblWrap">
+            <table>
+              <thead><tr><th>Biến</th><th>Thay Bằng</th></tr></thead>
+              <tbody>
+                <tr><td><code>{name}</code></td><td>Tên Khách Hàng Trong Danh Sách</td></tr>
+                <tr><td><code>{phone}</code></td><td>Số Điện Thoại Của Khách</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Có Thể Lồng Nhiều Tầng: <code>{Chào {bạn|anh/chị}|Xin chào}</code>. Dùng Nút
+            <em>Thử Spintax</em> Để Xem Trước Vài Biến Thể Trước Khi Chạy Thật
+          </p>
+        </section>
+        <section id="chienDich">
+          <h2>8. Chạy Chiến Dịch Gửi Tin</h2>
+          <ol class="steps">
+            <li><strong>Tạo Chiến Dịch</strong> Vào Mục Chiến Dịch, Bấm <em>Tạo Mới</em> &amp; Đặt Tên</li>
+            <li><strong>Nạp Danh Sách</strong> Dán Danh Sách Số Điện Thoại, Mỗi Dòng 1 Số. Có Thể Kèm Tên Theo Dạng <code>0912345678,Nguyễn Văn A</code>.</li>
+            <li><strong>Chọn Nick Chạy</strong> Tích Các Nick Tham Gia. Phần Mềm Chia Đều Danh Sách Cho Các Nick Đã Chọn</li>
+            <li><strong>Soạn Nội Dung</strong> Viết Mẫu Tin Theo Cú Pháp Spintax, Đính Kèm Ảnh Nếu Cần</li>
+            <li><strong>Đặt Độ Trễ</strong> Khai Báo Khoảng Nghỉ Nhỏ Nhất &amp; Lớn Nhất Giữa Hai Tin. Phần Mềm Chọn Ngẫu Nhiên Trong Khoảng Đó</li>
+            <li><strong>Bấm Chạy</strong> Chuyển Sang Mục Nhật Ký Để Theo Dõi Trực Tiếp Từng Tin Gửi Đi</li>
+          </ol>
+          <h3>Nên Đặt Độ Trễ Bao Nhiêu?</h3>
+          <div class="tblWrap">
+            <table>
+              <thead><tr><th>Loại Nick</th><th>Độ Trễ Gợi Ý</th><th>Số Tin Mỗi Ngày</th></tr></thead>
+              <tbody>
+                <tr><td>Nick Mới</td><td>60 – 120 Giây</td><td>Dưới 30 Tin</td></tr>
+                <tr><td>Nick Đã Nuôi Vài Tuần</td><td>30 – 60 Giây</td><td>50 – 80 Tin</td></tr>
+                <tr><td>Nick Lâu Năm, Nhiều Bạn</td><td>20 – 45 Giây</td><td>100 – 150 Tin</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note noteDanger">
+            <i data-lucide="alert-octagon" aria-hidden="true"></i>
+            <p>
+              <strong>Đừng Tham Số Lượng</strong> Nick Mới Mà Bắn Vài Trăm Tin Ngay Ngày Đầu Gần Như Chắc Chắn
+              Dính Checkpoint. Tăng Dần Qua Từng Ngày Là Cách An Toàn Nhất
+            </p>
+          </div>
+        </section>
+        <section id="nhom">
+          <h2>9. Quản Trị Nhóm</h2>
+          <p>Mục Nhóm Gồm Bốn Việc Chính:</p>
+          <ul>
+            <li><strong>Quét Thành Viên</strong> — Lấy Danh Sách Thành Viên Của 1 Nhóm, Kể Cả Khi Nhóm Ẩn Danh Sách. Kết Quả Xuất Ra Để Dùng Làm Data Chiến Dịch</li>
+            <li><strong>Tham Gia Nhóm Qua Link</strong> — Dán Hàng Loạt Link Mời, Phần Mềm Tự Vào Từng Nhóm</li>
+            <li><strong>Gửi Tin Vào Nhóm</strong> — Chọn Các Nhóm Đã Tham Gia &amp; Gửi Nội Dung Spintax Kèm Ảnh</li>
+            <li><strong>Mời Bạn Vào Nhóm</strong> — Chọn Nhóm Đích Rồi Mời Bạn Bè Của Nick Vào</li>
+          </ul>
+          <div class="note">
+            <i data-lucide="users" aria-hidden="true"></i>
+            <p>
+              Quét Nhóm Lớn Mất Thời Gian Vì Phần Mềm Phải Cuộn Hết Danh Sách. Nhóm Vài Nghìn Thành Viên
+              Có Thể Mất 5 – 10 Phút. Cứ Để Chạy, Đừng Đóng Cửa Sổ
+            </p>
+          </div>
+        </section>
+        <section id="ketBan">
+          <h2>10. Kết Bạn &amp; Chăm Sóc</h2>
+          <ul>
+            <li><strong>Kết Bạn Theo Số Điện Thoại</strong> — Nạp Danh Sách Số, Phần Mềm Tìm &amp; Gửi Lời Mời Kèm Lời Chào Cá Nhân Hóa, Có Thể Tự Đổi Tên Gợi Nhớ &amp; Gắn Thẻ</li>
+            <li><strong>Duyệt Lời Mời Đến</strong> — Tự Động Đồng Ý Các Lời Mời Kết Bạn Đang Chờ</li>
+            <li><strong>Thu Hồi Lời Mời Treo</strong> — Gỡ Các Lời Mời Đã Gửi Mà Lâu Ko Được Duyệt, Tránh Bị Nghẽn Hạn Mức Kết Bạn</li>
+            <li><strong>Kết Bạn Từ Gợi Ý</strong> — Lấy Danh Sách <em>Có Thể Bạn Quen</em> &amp; Gửi Lời Mời</li>
+            <li><strong>Chăm Sóc Bạn Bè</strong> — Gửi Tin Nhắn Hàng Loạt Tới Danh Sách Bạn Bè Sẵn Có</li>
+            <li><strong>Chúc Mừng Sinh Nhật</strong> — Tự Phát Hiện Bạn Bè Có Sinh Nhật Trong Ngày &amp; Gửi Lời Chúc</li>
+          </ul>
+          <div class="note noteWarn">
+            <i data-lucide="alert-triangle" aria-hidden="true"></i>
+            <p>
+              Zalo Giới Hạn Số Lời Mời Kết Bạn Mỗi Ngày. Gửi Quá Nhiều Mà Ít Người Đồng Ý Sẽ Bị Hạn Chế
+              Tính Năng Kết Bạn Trong Vài Ngày. Nên Giữ Dưới 20 – 30 Lời Mời Mỗi Nick Mỗi Ngày
+            </p>
+          </div>
+        </section>
+        <section id="nuoiNick">
+          <h2>11. Nuôi Nick &amp; Tương Tác Chéo</h2>
+          <p>
+            Nick Chỉ Gửi Tin Đi Mà Ko Bao Giờ Nhận Lại Trông Rất Bất Thường. Tính Năng Này Cho Các Nick
+            Của Bạn Tự Nhắn Tin Qua Lại Với Nhau Để Tạo Lịch Sử Hoạt Động Tự Nhiên
+          </p>
+          <ol class="steps">
+            <li><strong>Chọn Nick Tham Gia</strong> Cần Tối Thiểu 2 Nick. Các Nick Nên Đã Đồng Bộ Danh Bạ &amp; Có Số Điện Thoại</li>
+            <li><strong>Soạn Kịch Bản</strong> Mỗi Dòng 1 Câu Thoại Theo Cú Pháp Spintax. Để Trống Thì Phần Mềm Dùng Bộ Câu Mẫu Có Sẵn</li>
+            <li><strong>Đặt Số Vòng &amp; Độ Trễ</strong> Mỗi Vòng Là 1 Lượt Tất Cả Các Nick Tương Tác 1 Lần. Độ Trễ 15 – 35 Giây Là Hợp Lý</li>
+            <li><strong>Bấm Bắt Đầu</strong> Theo Dõi Tiến Trình Ở Mục Nhật Ký. Bấm Dừng Bất Cứ Lúc Nào</li>
+          </ol>
+          <div class="note">
+            <i data-lucide="flame" aria-hidden="true"></i>
+            <p>
+              Nên Chạy Nuôi Nick <strong>Trước Khi</strong> Dùng Nick Để Gửi Chiến Dịch, Đặc Biệt Với Nick Mới
+              Vài Ngày Nuôi Đều Đặn Tốt Hơn 1 Đợt Chạy Dồn Dập
+            </p>
+          </div>
+        </section>
+        <section id="chatbot">
+          <h2>12. Chatbot Trả Lời Tự Động</h2>
+          <ol class="steps">
+            <li><strong>Tạo Luật Trả Lời</strong> Khai Báo Từ Khóa &amp; Nội Dung Trả Lời Tương Ứng. Ví Dụ Từ Khóa <em>Giá</em> → Trả Lời Bảng Giá</li>
+            <li><strong>Chọn Kiểu Khớp</strong> Khớp Chứa Từ Khóa Hoặc Khớp Chính Xác Cả Câu</li>
+            <li><strong>Đặt Câu Trả Lời Mặc Định</strong> Dùng Khi Tin Nhắn Ko Khớp Luật Nào</li>
+            <li><strong>Chọn Nick &amp; Bật Bot</strong> Bot Sẽ Quét Các Hội Thoại Có Tin Chưa Đọc &amp; Trả Lời Tự Động</li>
+          </ol>
+          <div class="note">
+            <i data-lucide="bot" aria-hidden="true"></i>
+            <p>
+              Nội Dung Trả Lời Cũng Hỗ Trợ Spintax, Nên Bot Ko Lặp Lại Y Nguyên 1 Câu Với Mọi Khách
+            </p>
+          </div>
+        </section>
+        <section id="hopThu">
+          <h2>13. Hộp Thư Đa Nick</h2>
+          <p>
+            Hộp Thư Gom Hội Thoại Của Tất Cả Các Nick Về 1 Màn Hình, Ko Phải Mở Từng Cửa Sổ Zalo
+          </p>
+          <ul>
+            <li>Chọn Nick Ở Cột Trái Để Xem Danh Sách Hội Thoại Của Nick Đó</li>
+            <li>Bấm Vào 1 Hội Thoại Để Đọc &amp; Trả Lời Trực Tiếp</li>
+            <li>Gửi Được Chữ, Ảnh, Video, File, Danh Thiếp &amp; Nhãn Dán</li>
+            <li>Bấm <em>Xuất CSV</em> Để Tải Toàn Bộ Lịch Sử 1 Hội Thoại Về Máy</li>
+          </ul>
+        </section>
+        <section id="capNhat">
+          <h2>14. Cập Nhật Phiên Bản</h2>
+          <p>
+            Phần Mềm Tự Kiểm Tra Bản Mới Mỗi Lần Khởi Động. Khi Có Bản Mới, Bạn Sẽ Thấy Thông Báo
+            Kèm Nội Dung Thay Đổi
+          </p>
+          <ul>
+            <li><strong>Cập Nhật Nhanh (OTA)</strong> — Tải Gói Vá Nhỏ &amp; Áp Dụng Ngay, Giữ Nguyên Cấu Hình &amp; Phiên Đăng Nhập. Chỉ Cần Khởi Động Lại Ứng Dụng</li>
+            <li><strong>Cài Lại Bộ Đầy Đủ</strong> — Dùng Khi Nâng Cấp Lớn. Tải File .EXE Mới &amp; Cài Đè Lên Bản Cũ, Ko Cần Gỡ</li>
+          </ul>
+          <div class="note noteOK">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            <p>Cài Đè Ko Làm Mất Nick, Danh Bạ Hay Chiến Dịch Đã Tạo</p>
+          </div>
+        </section>
+        <section id="suCo">
+          <h2>15. Xử Lý Sự Cố</h2>
+          <div class="tblWrap">
+            <table>
+              <thead><tr><th>Hiện Tượng</th><th>Cách Xử Lý</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>Ko Mở Được Ứng Dụng</td>
+                  <td>Tắt Phần Mềm Diệt Virus Rồi Mở Lại. Nếu Vẫn Ko Được, Khởi Động Lại Máy Để Giải Phóng Tiến Trình Cũ Còn Treo</td>
+                </tr>
+                <tr>
+                  <td>Báo Lỗi Kết Nối Máy Chủ Xác Thực</td>
+                  <td>Kiểm Tra Mạng. Nếu Mạng Bình Thường Mà Vẫn Lỗi, Có Thể Máy Chủ Đang Bảo Trì — Nhắn Hỗ Trợ</td>
+                </tr>
+                <tr>
+                  <td>Nick Bị Đăng Xuất</td>
+                  <td>Mở Lại Nick &amp; Quét QR. Nếu Bị Đăng Xuất Liên Tục, Nhiều Khả Năng Proxy Chết Hoặc Đổi IP Quá Thường Xuyên</td>
+                </tr>
+                <tr>
+                  <td>Nick Dính Checkpoint</td>
+                  <td>Dừng Mọi Tác Vụ Của Nick Đó Ít Nhất 24 Giờ. Mở Zalo Trên Điện Thoại Xác Minh Lại, Sau Đó Chỉ Chạy Nuôi Nick Vài Ngày Rồi Mới Gửi Tin Lại</td>
+                </tr>
+                <tr>
+                  <td>Gửi Tin Ko Thành Công</td>
+                  <td>Xem Mục Nhật Ký Để Biết Lỗi Ở Bước Nào. Thường Do Số Điện Thoại Ko Có Zalo Hoặc Nick Chưa Kết Bạn Với Người Nhận</td>
+                </tr>
+                <tr>
+                  <td>Proxy Báo Chết</td>
+                  <td>Kiểm Tra Lại Định Dạng &amp; Thông Tin Đăng Nhập Proxy. Gỡ Proxy Ra Chạy Thử Trực Tiếp Để Xác Định Lỗi Nằm Ở Proxy Hay Ở Nick</td>
+                </tr>
+                <tr>
+                  <td>Phần Mềm Chạy Chậm, Máy Nặng</td>
+                  <td>Mỗi Nick Là 1 Trình Duyệt Riêng Nên Tốn RAM. Đóng Bớt Nick Ko Dùng Hoặc Giảm Số Nick Chạy Song Song</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <i data-lucide="terminal" aria-hidden="true"></i>
+            <p>
+              <strong>Mục Nhật Ký Là Nơi Nên Xem Đầu Tiên</strong> Khi Có Sự Cố. Mọi Thao Tác Đều Ghi Log Kèm
+              Thời Gian &amp; Tên Nick. Khi Nhắn Hỗ Trợ, Gửi Kèm Đoạn Log Này Sẽ Được Xử Lý Nhanh Hơn Nhiều
+            </p>
+          </div>
+        </section>
+        <section id="lienHe">
+          <h2>16. Liên Hệ Hỗ Trợ</h2>
+          <p>Còn Vướng Ở Đâu, Nhắn Thẳng Cho Đội Hỗ Trợ — Thường Phản Hồi Trong Giờ Làm Việc</p>
+          <div class="docsContact">
+            <a class="docsContactCard" id="HDPhoneLink" href="javascript:void(0)">
+              <span class="docsContactIco" aria-hidden="true"><i data-lucide="phone-call"></i></span>
+              <span class="docsContactBody">
+                <span class="docsContactLabel">Hotline &amp; Zalo</span>
+                <strong class="docsContactValue" id="HDPhoneValue">—</strong>
+                <span class="docsContactNote">Thứ Hai – Thứ Bảy, 8:30 – 18:00</span>
+              </span>
+            </a>
+            <a class="docsContactCard" id="HDZaloLink" href="javascript:void(0)" target="_blank" rel="noopener">
+              <span class="docsContactIco" aria-hidden="true"><i data-lucide="message-circle"></i></span>
+              <span class="docsContactBody">
+                <span class="docsContactLabel">Chat Zalo</span>
+                <strong class="docsContactValue" id="HDZaloValue">—</strong>
+                <span class="docsContactNote">Phản Hồi Nhanh Nhất</span>
+              </span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="ZPFoot">
+    <div class="ZPContainer">
+      <div class="ZPFootGrid">
+        <div class="ZPFootBrand">
+          <a class="ZPFootLogo" href="/" aria-label="ADA Zalo Automator — Trang Chủ">
+            <img src="/static/adaLogo96.png" alt="" width="32" height="32" />
+            <span>ADA Zalo <span class="ZPFootAccent">Automator</span></span>
+          </a>
+          <p class="ZPFootTagline">Nền Tảng Tự Động Hóa Tiếp Thị Đa Kênh Trên Zalo: Đa Tài Khoản, Chiến Dịch Tin Nhắn, Quét Nhóm, Nuôi Nick Và Chatbot.</p>
+          <address class="ZPFootCompany">
+            <strong class="ZPFootCompanyName">CÔNG TY CỔ PHẦN TẬP ĐOÀN CÔNG NGHỆ ADA GROUP</strong>
+            <dl class="ZPFootCompanyList">
+              <div><dt>Tên Giao Dịch:</dt> <dd>ADA Group</dd></div>
+              <div><dt>Mã Số Thuế:</dt> <dd>0111531038</dd></div>
+              <div><dt>Trụ Sở Chính:</dt> <dd>Tầng 7, Tòa An Phú Building, LK19A-19B, Khu Tái Định Cư Dương Nội, Hà Đông, Hà Nội.</dd></div>
+            </dl>
+          </address>
+        </div>
+        <div class="ZPFootCols">
+          <div>
+            <h2 class="ZPFootTitle">Liên Hệ</h2>
+            <ul class="ZPFootContact">
+              <li>
+                <i data-lucide="phone-call" aria-hidden="true"></i>
+                <a class="ZPFootHotline" id="companyPhone" href="tel:0886291909">088 629 1909</a>
+              </li>
+              <li>
+                <i data-lucide="message-circle" aria-hidden="true"></i>
+                <a id="footZaloLink" href="https://zalo.me/0886291909" target="_blank" rel="noopener">Chat Zalo</a>
+              </li>
+              <li>
+                <i data-lucide="clock" aria-hidden="true"></i>
+                <span>Thứ Hai – Thứ Bảy, 8:30 – 18:00</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="ZPFootTitle">Sản Phẩm</h2>
+            <ul class="ZPFootLinks">
+              <li><a href="/#features">Tính Năng</a></li>
+              <li><a href="/#advantages">Ưu Điểm</a></li>
+              <li><a href="/#pricing">Bảng Giá</a></li>
+              <li><a href="/#download">Tải Ứng Dụng</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="ZPFootTitle">Tài Nguyên</h2>
+            <ul class="ZPFootLinks">
+              <li><a href="/#faq">Hỏi Đáp</a></li>
+              <li><a href="/huongDan">Hướng Dẫn Sử Dụng</a></li>
+              <li><a href="#suCo">Xử Lý Sự Cố</a></li>
+              <li><a href="/#contact">Liên Hệ Tư Vấn</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="ZPFootBottom">
+        <span>© 2026 ADA Zalo Automator. Bảo Lưu Mọi Quyền.</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      if (window.lucide) lucide.createIcons();
+      var links = [].slice.call(document.querySelectorAll('.docsTOC .docsTOCList a'));
+      var sections = links
+        .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+        .filter(Boolean);
+      if (sections.length) {
+        var ticking = false;
+        var syncActive = function () {
+          ticking = false;
+          var line = 120;
+          var current = sections[0];
+          for (var i = 0; i < sections.length; i++) {
+            if (sections[i].getBoundingClientRect().top <= line) current = sections[i];
+            else break;
+          }
+          if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+            current = sections[sections.length - 1];
+          }
+          links.forEach(function (a) {
+            a.classList.toggle('isActive', a.getAttribute('href') === '#' + current.id);
+          });
+        };
+        var onScroll = function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(syncActive);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        syncActive();
+      }
+      var md = document.querySelector('.docsTOCMobile');
+      if (md) {
+        md.addEventListener('click', function (e) {
+          if (e.target.closest('a')) md.open = false;
+        });
+      }
+      fetch('/api/system/contact')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var phone = d.phone || '';
+          var tel = phone.replace(/[^0-9]/g, '');
+          document.getElementById('HDPhoneValue').innerText = phone;
+          document.getElementById('HDPhoneLink').href = tel ? 'tel:' + tel : 'javascript:void(0)';
+          var footPhone = document.getElementById('companyPhone');
+          if (footPhone && phone && tel) { footPhone.innerText = phone; footPhone.href = 'tel:' + tel; }
+          var zalo = d.zalo || '';
+          if (zalo) {
+            document.getElementById('HDZaloValue').innerText = zalo.replace(/^https?:\/\//, '');
+            document.getElementById('HDZaloLink').href = zalo;
+            var footZalo = document.getElementById('footZaloLink');
+            if (footZalo) footZalo.href = zalo;
+          }
+        })
+        .catch(function () {});
+    })();
+</script>
+</body>
+</html>

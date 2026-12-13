@@ -1,0 +1,88 @@
+name: CI/CD
+on:
+  push:
+    branches:
+      - vps
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: VPS${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checkBackend:
+    name: CI Backend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: server/requirements.txt
+      - name: Install Deps & Compile Server
+        run: |
+          pip install --disable-pip-version-check -r server/requirements.txt
+          python -m compileall -q server
+  deployVPS:
+    name: Deploy To VPS
+    needs: [checkBackend]
+    runs-on: ubuntu-latest
+    environment:
+      name: vps
+      url: https://zalo.adagroupservice.com
+    concurrency:
+      group: deployVPS
+      cancel-in-progress: false
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v7
+      - name: Config SSH
+        env:
+          vpsHost: ${{ secrets.HOST }}
+          vpsUser: ${{ secrets.USER }}
+          vpsPassword: ${{ secrets.PASSWORD }}
+        run: |
+          if [ -z "$vpsHost" ] || [ -z "$vpsUser" ] || [ -z "$vpsPassword" ]; then
+            echo "::error::Missing Required SSH Sec"
+            exit 1
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq sshpass
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          ssh-keyscan -p 22 -H "$vpsHost" >> ~/.ssh/known_hosts 2>/dev/null || true
+          cat <<EOF > ~/.ssh/config
+          Host vps
+            HostName $vpsHost
+            Port 22
+            User $vpsUser
+            PubkeyAuthentication no
+            PreferredAuthentications password
+            StrictHostKeyChecking no
+          EOF
+          chmod 600 ~/.ssh/config
+      - name: Push To VPS
+        env:
+          vpsPassword: ${{ secrets.PASSWORD }}
+        run: |
+          export SSHPASS="$vpsPassword"
+          dir="/root/zalo"
+          tar --exclude='.git' -czf - . | sshpass -e ssh vps "tar -xzf - -C '$dir'"
+      - name: Run VPS.sh
+        env:
+          vpsPassword: ${{ secrets.PASSWORD }}
+        run: |
+          export SSHPASS="$vpsPassword"
+          dir="/root/zalo"
+          sshpass -e ssh vps "chmod +x '$dir/VPS.sh' && '$dir/VPS.sh'"
+      - name: Write Deployment Summary
+        if: always()
+        run: |
+          {
+            echo "**VPS Deployment Summary**"
+            echo "- **Branch:** \`${{ github.ref_name }}\`"
+            echo "- **Commit:** \`${{ github.sha }}\`"
+            echo "- **Result:** \`${{ job.status }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

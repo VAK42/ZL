@@ -1,0 +1,8 @@
+uvicorn[standard]
+python-multipart
+psycopg2-binary
+python-dotenv
+websockets
+pydantic
+fastapi
+PyJWT

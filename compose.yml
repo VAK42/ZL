@@ -1,0 +1,50 @@
+services:
+  zalo:
+    image: zalo
+    build: ./server
+    container_name: zalo
+    restart: always
+    env_file:
+      - server/.env
+    environment:
+      port: "8000"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+    networks:
+      - znet
+      - fnet
+  znginx:
+    image: nginx:latest
+    container_name: znginx
+    restart: always
+    ports:
+      - "${HTTP:-8080}:80"
+      - "${HTTPS:-8443}:443"
+      - "${HTTPS:-8443}:443/udp"
+    volumes:
+      - ./devops/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./devops/nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - zalo
+    deploy:
+      resources:
+        limits:
+          cpus: '0.3'
+          memory: 64M
+        reservations:
+          cpus: '0.05'
+          memory: 16M
+    networks:
+      - znet
+networks:
+  znet:
+    driver: bridge
+  fnet:
+    name: ${FNET:-FBNet}
+    external: true
